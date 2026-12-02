@@ -64,6 +64,21 @@ There is an activity extension which allows you to specify an expression in your
 <userTask id="theTask" name="Important task" camunda:followUpDate="${dateVariable}"/>
 ```
 
+## Business Status
+
+A User Task can have a nullable business status to represent its business-level state, for example `Approved` or `Rejected`. Set an initial value with the [`businessStatus` extension attribute]({{< relref "/reference/bpmn20/custom-extensions/extension-attributes.md#businessstatus" >}}). The value is available on both the runtime task and its historic task instance.
+
+For an active task, the status can also be read or changed through the Java API:
+
+```java
+Task task = taskService.createTaskQuery().taskId(taskId).singleResult();
+String businessStatus = task.getBusinessStatus();
+
+taskService.setBusinessStatus(taskId, "Approved");
+```
+
+Values are trimmed. Passing `null`, an empty string, or a whitespace-only string clears the status.
+
 # User Assignment
 
 A User Task can be directly assigned to a single user, a list of users or a list of groups.

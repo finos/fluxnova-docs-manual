@@ -45,6 +45,50 @@ The following attributes are extension attributes for the legacy `camunda` names
   </tr>
 </table>
 
+# businessStatus
+
+The `businessStatus` attribute sets the initial business status of a User Task. Its value is a literal string, not an expression. Leading and trailing whitespace is removed. If the value is empty or contains only whitespace, the task has no business status.
+
+```xml
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:fluxnova="http://fluxnova.finos.org/schema/1.0/bpmn"
+    xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+    targetNamespace="http://example.com">
+  <process id="reviewProcess" isExecutable="true">
+    <userTask id="reviewTask" fluxnova:businessStatus="Approved" />
+  </process>
+</definitions>
+```
+
+For BPMN models that use the legacy namespace, the same attribute can be written as `camunda:businessStatus`.
+
+<table class="table table-striped">
+  <tr>
+    <th>Description</th>
+    <td>
+      Specifies the initial business status of a <a href="{{< relref "/reference/bpmn20/tasks/user-task.md" >}}">User Task</a>.
+    </td>
+  </tr>
+  <tr>
+    <th>Type</th>
+    <td><code>java.lang.String</code></td>
+  </tr>
+  <tr>
+    <th>Possible Values</th>
+    <td>A literal string, for example <code>Approved</code>. Expressions are not evaluated.</td>
+  </tr>
+  <tr>
+    <th>Default Value</th>
+    <td>No business status</td>
+  </tr>
+  <tr>
+    <th>BPMN 2.0 Elements</th>
+    <td>
+      <a href="{{< relref "/reference/bpmn20/tasks/user-task.md" >}}">User Task</a>
+    </td>
+  </tr>
+</table>
+
 # asyncAfter
 
 <table class="table table-striped">
