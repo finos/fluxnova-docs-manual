@@ -48,9 +48,12 @@ Recent updates reflected in the OpenAPI description include:
   * `POST /execution/{id}/ad-hoc-activities/trigger`
   * `POST /execution/{id}/ad-hoc-activities/complete`
 * Task retrieval form key control with `evaluateFormKey` query parameter.
-* New task business status endpoint: `PUT /task/{id}/business-status`.
+* Task business status support:
+  * Create and update via `POST /task/create`, `PUT /task/{id}`, and `POST /bulk/task/update`; omitted update fields preserve the current status, while `null` or blank values clear it.
+  * Set directly via `PUT /task/{id}/business-status`.
+  * Included in task JSON/HAL and historic task responses.
+  * Runtime and historic queries support case-insensitive exact filtering and sorting; count endpoints support filtering.
 * New response fields:
-  * `businessStatus` on runtime and historic tasks
   * `createdBy` on task attachments
   * `rootCauseIncidentMessage` on historic incidents
   * `displayName`, `group`, and `groupDisplayName` in process engine list responses
