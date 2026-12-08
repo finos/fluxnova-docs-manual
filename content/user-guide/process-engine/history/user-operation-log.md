@@ -116,7 +116,10 @@ The following describes the operations logged in the user operation log and the 
     <td></td>
     <td>Create</td>
 	<td>TaskWorker</td>
-    <td><i>No additional property is logged</i></td>
+    <td>
+      If set during creation, the <strong>businessStatus</strong> property is logged with old and new
+      values, from <code>null</code> to its initial value. An omitted or <code>null</code> status starts as <code>null</code>.
+    </td>
   </tr>
   <tr>
     <td></td>
@@ -173,6 +176,16 @@ The following describes the operations logged in the user operation log and the 
   </tr>
   <tr>
     <td></td>
+    <td>SetBusinessStatus</td>
+	<td>TaskWorker</td>
+    <td>
+      <ul>
+        <li><strong>businessStatus</strong>: The previous and new business status of the task</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td></td>
     <td>Update</td>
 	<td>TaskWorker</td>
     <td>
@@ -182,6 +195,7 @@ The following describes the operations logged in the user operation log and the 
         <li><strong>owner</strong>: The new owner of the task</li>
         <li><strong>assignee</strong>: The new assignee to the task</li>
         <li><strong>dueDate</strong>: The new due date of the task</li>
+        <li><strong>businessStatus</strong>: The previous and new business status of the task</li>
       </ul>
     </td>
   </tr>
