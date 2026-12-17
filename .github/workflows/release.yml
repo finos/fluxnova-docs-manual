@@ -167,7 +167,7 @@ jobs:
         run: ./.github/scripts/generate-redirects.sh "$LATEST_VERSION" ./public ./gh-pages-clone
 
       - name: Create Release Tag
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TAG }}
           token: ${{ secrets.GITHUB_TOKEN }}
