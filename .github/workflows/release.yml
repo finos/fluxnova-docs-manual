@@ -158,6 +158,14 @@ jobs:
           # Sync 404.html for automated redirection to latest version
           cp ./404.html ./public
 
+      - name: Generate redirect pages for / and /manual/latest/
+        # GitHub Pages has no server-side redirects, and 404.html is served with HTTP 404,
+        # so link checkers and crawlers see the root and /manual/latest/ URLs as broken.
+        # Write real index.html stubs (HTTP 200 + meta refresh + canonical) instead.
+        env:
+          LATEST_VERSION: ${{ steps.generate_manifest.outputs.LATEST_VERSION }}
+        run: ./.github/scripts/generate-redirects.sh "$LATEST_VERSION" ./public ./gh-pages-clone
+
       - name: Create Release Tag
         uses: softprops/action-gh-release@v1
         with:
